@@ -5,9 +5,8 @@ on:
     paths:
       - '.github/workflows/build-dictionaries.yml'
       - 'tools/dict-builder/**'
-      - 'docs/phase5a-dictionary-evidence.md'
       - 'docs/phase5b-dictionary-build.md'
-      - 'docs/phase5c-research-dictionaries.md'
+      - 'README.md'
   workflow_dispatch:
   push:
     tags:

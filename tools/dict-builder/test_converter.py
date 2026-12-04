@@ -119,7 +119,7 @@ class ManifestV3Test(unittest.TestCase):
     def test_manifest_v3_contract(self):
         manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["schema"], "fcitx5-moqi-dictionary-index-v3")
-        self.assertEqual(set(manifest["min_client_versions"].keys()), {"android", "windows"})
+        self.assertEqual(manifest["min_client_versions"], {"android": "0.1.3", "windows": "0.1.0"})
         self.assertEqual(manifest["fcitx5_commit"], "a7f2528773ebfec98a20c49b6eea2333110b1c88")
         self.assertEqual(manifest["libime_commit"], "171edcf137001e8eb8274f53ec010058cda70b09")
 
