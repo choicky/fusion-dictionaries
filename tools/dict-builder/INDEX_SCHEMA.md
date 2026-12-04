@@ -1,12 +1,15 @@
 # Dictionary Release Index Schema (`fcitx5-moqi-dictionary-index-v3`)
 
 This document defines the release index format (`index.json`) published alongside
-Fusion's shared Pinyin dictionary releases starting with `dictionary-v1.2.0`.
-Both product lines (Android `fcitx5-android` and Windows `fusion-windows`) read
-this single index instead of duplicating catalog metadata in application code.
+Fusion's shared Pinyin dictionary releases in `choicky/fusion-dictionaries`
+starting with `dictionary-v1.2.0`. Both product lines (Android `fcitx5-android`
+and Windows `fusion-windows`) read this single index instead of duplicating
+catalog metadata in application code.
 
-> **Compatibility note:** Published Android builds pin `dictionary-v1.1.1`
-> (`fcitx5-moqi-dictionary-index-v2`), which remains untouched.
+> **Compatibility note:** Published Android builds (`v0.1.3-fusion.16` and
+> earlier) pin `dictionary-v1.1.1` (`fcitx5-moqi-dictionary-index-v2`), which
+> remains frozen in `choicky/fusion-controller` (redirected from
+> `choicky/fcitx5-fusion`).
 
 ## Verification authority
 
@@ -37,11 +40,13 @@ only. Clients verify downloaded files against the embedded or verified
 ```json
 "min_client_versions": {
   "android": "0.1.3",
-  "windows": "0.0.0"
+  "windows": "0.1.0"
 }
 ```
 
-Each client checks only its own platform key (`android` or `windows`).
+Each client checks only its own platform key (`android` or `windows`). Windows
+starts numbered versions at `0.1.0` with R63, the first Windows client that
+reads `index-v3`.
 
 ## Dictionary entry object (`dictionaries[]`)
 
