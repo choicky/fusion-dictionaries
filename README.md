@@ -46,7 +46,11 @@ lives in `choicky/fusion-controller/docs/dictionary-v1.2.0-measurement.md`.
   CI validation (builds pinned Fcitx5/LibIME and Librime, builds all
   dictionaries twice from fixed inputs and compares every output byte-for-byte,
   runs unit tests, runtime regression CTest, and checksum verification) and
-  tag-driven release publishing (`dictionary-v*`).
+  tag-driven release publishing (`dictionary-v*`). **Release provenance:**
+  published release artifacts are produced only by this repository's CI on the
+  pinned `ubuntu-24.04` runner image; outer zstd compression bytes may differ
+  when compiled on other hosts (different `libzstd` versions), while the
+  uncompressed LibIME DATrie payloads are byte-identical.
 - `measurements/2026-12-05/` — fixed 380-input full-pinyin corpus, C++/Python
   measurement harnesses (`m1_bench.cpp`, `measure_overlap.py`, `run_m1bc.py`),
   and raw JSON outputs supporting `choicky/fusion-controller/docs/dictionary-v1.2.0-measurement.md`.
