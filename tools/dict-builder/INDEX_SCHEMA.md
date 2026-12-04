@@ -6,10 +6,11 @@ starting with `dictionary-v1.2.0`. Both product lines (Android `fcitx5-android`
 and Windows `fusion-windows`) read this single index instead of duplicating
 catalog metadata in application code.
 
-> **Compatibility note:** Published Android builds (`v0.1.3-fusion.16` and
-> earlier) pin `dictionary-v1.1.1` (`fcitx5-moqi-dictionary-index-v2`), which
-> remains frozen in `choicky/fusion-controller` (redirected from
-> `choicky/fcitx5-fusion`).
+> **Compatibility note:** The owner's installed Android `v0.1.3-fusion.16`
+> build still pins `dictionary-v1.1.1` (`fcitx5-moqi-dictionary-index-v2`) in
+> `choicky/fusion-controller` (redirected from `choicky/fcitx5-fusion`), which
+> is kept until an Android release reading from `choicky/fusion-dictionaries` is
+> published and installed (see `choicky/fusion-controller/docs/ROADMAP.md`).
 
 ## Verification authority
 

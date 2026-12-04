@@ -20,12 +20,15 @@ permission records remain in `choicky/fusion-controller/docs/THIRD_PARTY_LICENSE
 and the M1/M2 measurement report (including the user recommendation wording)
 lives in `choicky/fusion-controller/docs/dictionary-v1.2.0-measurement.md`.
 
-> **Historical releases (`dictionary-v1.0.0` – `dictionary-v1.1.1`):** Published
-> Android builds (`v0.1.3-fusion.16` and earlier) download `dictionary-v1.1.1`
-> from `https://github.com/choicky/fcitx5-fusion/releases/download/dictionary-v1.1.1/...`,
-> which GitHub redirects to `choicky/fusion-controller`. Those releases stay
-> frozen in `choicky/fusion-controller` and are never edited or deleted. Releases
-> from `dictionary-v1.2.0` onward are published in `choicky/fusion-dictionaries`.
+> **Transitional `dictionary-v1.1.1` release:** The owner's currently installed
+> Android `v0.1.3-fusion.16` build downloads `dictionary-v1.1.1` from
+> `https://github.com/choicky/fcitx5-fusion/releases/download/dictionary-v1.1.1/...`,
+> which GitHub redirects to `choicky/fusion-controller`. `dictionary-v1.1.1` is
+> kept in `choicky/fusion-controller` until an Android release that downloads
+> from `choicky/fusion-dictionaries` is published and installed by the owner
+> (see `choicky/fusion-controller/docs/ROADMAP.md`). Earlier `dictionary-v1.0.0`
+> and `dictionary-v1.1.0` releases have been removed. Releases from
+> `dictionary-v1.2.0` onward live in `choicky/fusion-dictionaries`.
 
 ## Repository layout
 
