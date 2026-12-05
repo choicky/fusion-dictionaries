@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fusion dictionary catalog index v4",
+  "type": "object",
+  "required": [
+    "schema",
+    "min_client_versions",
+    "categories",
+    "build",
+    "dictionaries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "fcitx5-moqi-dictionary-index-v4"
+    },
+    "min_client_versions": {
+      "type": "object",
+      "required": [
+        "windows",
+        "android"
+      ],
+      "properties": {
+        "windows": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+){2}(?![\\s\\S])"
+        },
+        "android": {
+          "type": "string",
+          "pattern": "^[0-9]+(?:\\.[0-9]+){2,3}(?![\\s\\S])"
+        }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "required": [
+        "general",
+        "proper_noun"
+      ],
+      "properties": {
+        "general": {
+          "$ref": "#/$defs/categoryCopy"
+        },
+        "proper_noun": {
+          "$ref": "#/$defs/categoryCopy"
+        }
+      }
+    },
+    "build": {
+      "$ref": "#/$defs/build"
+    },
+    "dictionaries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dictionary"
+      }
+    }
+  },
+  "$defs": {
+    "nonblank": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}(?![\\s\\S])"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "https": {
+      "type": "string",
+      "pattern": "^https://[^/?#\\s]+(?:[/?#][^\\s]*)?(?![\\s\\S])"
+    },
+    "positiveInt64": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "category": {
+      "enum": [
+        "general",
+        "proper_noun"
+      ]
+    },
+    "copy80": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*(?![\\s\\S])",
+      "x-trimmedLength": {
+        "minimum": 1,
+        "maximum": 80
+      },
+      "$comment": "Apply x-trimmedLength after trimming Unicode White_Space, counting Unicode code points."
+    },
+    "copy300": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*(?![\\s\\S])",
+      "x-trimmedLength": {
+        "minimum": 1,
+        "maximum": 300
+      },
+      "$comment": "Apply x-trimmedLength after trimming Unicode White_Space, counting Unicode code points."
+    },
+    "copy400": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*(?![\\s\\S])",
+      "x-trimmedLength": {
+        "minimum": 1,
+        "maximum": 400
+      },
+      "$comment": "Apply x-trimmedLength after trimming Unicode White_Space, counting Unicode code points."
+    },
+    "copy500": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*(?![\\s\\S])",
+      "x-trimmedLength": {
+        "minimum": 1,
+        "maximum": 500
+      },
+      "$comment": "Apply x-trimmedLength after trimming Unicode White_Space, counting Unicode code points."
+    },
+    "official": {
+      "type": "object",
+      "required": [
+        "url",
+        "sha256",
+        "file",
+        "sha256_unpacked",
+        "revision",
+        "normalization"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/https"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "file": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "sha256_unpacked": {
+          "$ref": "#/$defs/sha256"
+        },
+        "revision": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "normalization": {
+          "$ref": "#/$defs/nonblank"
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "converter",
+        "rule_version",
+        "fcitx5_commit",
+        "kenlm_commit",
+        "libime_commit",
+        "pinyindict_sha256",
+        "official"
+      ],
+      "properties": {
+        "converter": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "rule_version": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "fcitx5_commit": {
+          "$ref": "#/$defs/revision"
+        },
+        "kenlm_commit": {
+          "$ref": "#/$defs/revision"
+        },
+        "libime_commit": {
+          "$ref": "#/$defs/revision"
+        },
+        "pinyindict_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "official": {
+          "$ref": "#/$defs/official"
+        },
+        "librime_commit": {
+          "$ref": "#/$defs/revision"
+        },
+        "rime_deployer_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "dependentRequired": {
+        "librime_commit": [
+          "rime_deployer_sha256"
+        ],
+        "rime_deployer_sha256": [
+          "librime_commit"
+        ]
+      }
+    },
+    "categoryCopy": {
+      "type": "object",
+      "required": [
+        "recommendation_zh",
+        "recommendation_en",
+        "short_recommendation_zh"
+      ],
+      "properties": {
+        "recommendation_zh": {
+          "$ref": "#/$defs/copy300"
+        },
+        "recommendation_en": {
+          "$ref": "#/$defs/copy500"
+        },
+        "short_recommendation_zh": {
+          "$ref": "#/$defs/copy80"
+        }
+      }
+    },
+    "dictionary": {
+      "type": "object",
+      "required": [
+        "id",
+        "display_name",
+        "canonical_name",
+        "display_name_zh",
+        "category",
+        "artifact",
+        "version",
+        "source_repository",
+        "source_revision",
+        "source_input_sha256",
+        "sha256",
+        "size",
+        "entry_count",
+        "license",
+        "license_url",
+        "license_file",
+        "license_sha256",
+        "notice_file",
+        "notice_sha256",
+        "limitations",
+        "attribution",
+        "modification_statement",
+        "attribution_zh",
+        "modification_statement_zh",
+        "limitations_zh",
+        "technical_approved",
+        "distribution_approved",
+        "compatibility"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "canonical_name": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "display_name_zh": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "artifact": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "version": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "source_repository": {
+          "$ref": "#/$defs/https"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "source_input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "size": {
+          "$ref": "#/$defs/positiveInt64"
+        },
+        "entry_count": {
+          "$ref": "#/$defs/positiveInt64"
+        },
+        "license": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "license_url": {
+          "$ref": "#/$defs/https"
+        },
+        "license_file": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "license_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "notice_file": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "notice_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "limitations": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "attribution": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "modification_statement": {
+          "$ref": "#/$defs/nonblank"
+        },
+        "attribution_zh": {
+          "$ref": "#/$defs/copy400"
+        },
+        "modification_statement_zh": {
+          "$ref": "#/$defs/copy300"
+        },
+        "limitations_zh": {
+          "$ref": "#/$defs/copy300"
+        },
+        "technical_approved": {
+          "type": "boolean"
+        },
+        "distribution_approved": {
+          "type": "boolean"
+        },
+        "compatibility": {
+          "type": "object",
+          "required": [
+            "format",
+            "official_dictionary",
+            "converter_rule"
+          ],
+          "properties": {
+            "format": {
+              "const": "LibIME pinyindict"
+            },
+            "official_dictionary": {
+              "$ref": "#/$defs/nonblank"
+            },
+            "converter_rule": {
+              "$ref": "#/$defs/nonblank"
+            }
+          }
+        }
+      }
+    }
+  }
+}

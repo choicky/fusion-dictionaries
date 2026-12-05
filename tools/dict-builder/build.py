@@ -13,9 +13,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 import convert
+import index_contract
 
 HERE = Path(__file__).resolve().parent
-VALID_CATEGORIES = ("general", "proper_noun")
 LIBIME_DICT_HEADER_LEN = 8
 ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
 
@@ -225,6 +225,7 @@ def main() -> int:
         index = {
             "schema": manifest["schema"],
             "min_client_versions": manifest["min_client_versions"],
+            "categories": manifest["categories"],
             "build": build_meta,
             "dictionaries": [],
         }
@@ -234,7 +235,7 @@ def main() -> int:
             if not source.get("release"):
                 continue
             category = source.get("category")
-            if category not in VALID_CATEGORIES:
+            if category not in index_contract.categories():
                 raise RuntimeError(f"invalid category for {key}: {category!r}")
             if not source.get("display_name_zh"):
                 raise RuntimeError(f"missing display_name_zh for {key}")
@@ -364,6 +365,9 @@ def main() -> int:
                     "limitations": source.get("limitations", ""),
                     "attribution": source.get("attribution", ""),
                     "modification_statement": source.get("modification_statement", ""),
+                    "attribution_zh": source["attribution_zh"],
+                    "modification_statement_zh": source["modification_statement_zh"],
+                    "limitations_zh": source["limitations_zh"],
                     "technical_approved": source.get("technical_approved", True),
                     "distribution_approved": source.get("distribution_approved", True),
                     "compatibility": {
@@ -399,6 +403,7 @@ def main() -> int:
             )
             roundtrip.unlink()
 
+        index_contract.validate_index(index)
         index_path = args.output / "index.json"
         index_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

@@ -1,16 +1,14 @@
-# Dictionary Release Index Schema (`fcitx5-moqi-dictionary-index-v3`)
+# Dictionary Release Index Schema (`fcitx5-moqi-dictionary-index-v4`)
 
-This document defines the release index format (`index.json`) published alongside
-Fusion's shared Pinyin dictionary releases in `choicky/fusion-dictionaries`
-starting with `dictionary-v1.2.0`. Both product lines (Android `fcitx5-android`
-and Windows `fusion-windows`) read this single index instead of duplicating
-catalog metadata in application code.
+This is the builder's current contract for `index.json`. The
+[approved controller design](https://github.com/choicky/fusion-controller/blob/main/docs/dictionary-manager-plan.md#catalog-index-next-design)
+governs the transition. The currently shipped consumers use the
+[v3 contract at the `dictionary-v1.2.0` tag](https://github.com/choicky/fusion-dictionaries/blob/dictionary-v1.2.0/tools/dict-builder/INDEX_SCHEMA.md).
 
-> **Compatibility note:** The owner's installed Android `v0.1.3-fusion.16`
-> build still pins `dictionary-v1.1.1` (`fcitx5-moqi-dictionary-index-v2`) in
-> `choicky/fusion-controller` (redirected from `choicky/fcitx5-fusion`), which
-> is kept until an Android release reading from `choicky/fusion-dictionaries` is
-> published and installed (see `choicky/fusion-controller/docs/ROADMAP.md`).
+[`index.schema.json`](schema/index.schema.json) defines the v4 structure in
+JSON Schema Draft 2020-12. [`conformance-fixtures.json`](schema/conformance-fixtures.json)
+records expected structure, semantic, client version and hash results. Both
+files ship alongside the index.
 
 ## Verification authority
 
@@ -31,23 +29,24 @@ only. Clients verify downloaded files against the embedded or verified
 
 | Field | Type | Required | Description |
 |---|---|---:|---|
-| `schema` | string | yes | Must be `"fcitx5-moqi-dictionary-index-v3"`. |
-| `min_client_versions` | object | yes | Per-platform minimum compatible client versions (`"android"`, `"windows"`). Never a single shared version string. Clients compare leading dot-separated numeric components. |
+| `schema` | string | yes | Must be `"fcitx5-moqi-dictionary-index-v4"`. |
+| `min_client_versions` | object | yes | Per-platform minimum compatible client versions (`"android"`, `"windows"`). |
+| `categories` | object | yes | Contains approved recommendations for `general` and `proper_noun`. Both are required. |
 | `build` | object | yes | Pinned build provenance: `converter`, `rule_version`, `fcitx5_commit`, `kenlm_commit`, `libime_commit`, `pinyindict_sha256`, `official` (URL, hashes, revision, normalization rule), and optional `librime_commit` / `rime_deployer_sha256` when any entry is materialized through Librime. |
 | `dictionaries` | array | yes | Ordered list of dictionary entry objects. |
 
 ### `min_client_versions`
 
-```json
-"min_client_versions": {
-  "android": "0.1.3",
-  "windows": "0.1.0"
-}
-```
+Use three dot-separated numeric components for Windows and three or four
+for Android. Each component fits a non-negative signed 32-bit integer.
+Android's fourth component is the fusion build number when needed. Each client
+checks its own platform. Windows checks at load, Android at download.
 
-Each client checks only its own platform key (`android` or `windows`). Windows
-starts numbered versions at `0.1.0` with R63, the first Windows client that
-reads `index-v3`.
+### Category recommendations
+
+Each category has required string fields `recommendation_zh`,
+`recommendation_en`, and `short_recommendation_zh`. The builder emits the
+approved wording from the manifest. Consumers display it as plain text.
 
 ## Dictionary entry object (`dictionaries[]`)
 
@@ -75,6 +74,9 @@ reads `index-v3`.
 | `limitations` | string | yes | Known scope, provenance, or format limitations for user disclosure. |
 | `attribution` | string | yes | Required or customary upstream attribution text. |
 | `modification_statement` | string | yes | Summary of conversion and official-base normalization performed. |
+| `attribution_zh` | string | yes | Approved Chinese contributor and source attribution. |
+| `modification_statement_zh` | string | yes | Approved Chinese conversion and modification summary, including the official-negative-value rule. |
+| `limitations_zh` | string | yes | Approved Chinese scope or use limitations. |
 | `technical_approved` | boolean | yes | Whether technical conversion and round-trip checks passed. |
 | `distribution_approved` | boolean | yes | Whether the entry is approved for public catalog distribution. |
 | `compatibility` | object | yes | `{ "format": "LibIME pinyindict", "official_dictionary": "dict-20260907", "converter_rule": "v1" }`. |
@@ -83,3 +85,24 @@ reads `index-v3`.
 
 - `"general"` — broad everyday Chinese vocabulary covering common words, phrases, and idioms. Enabling more than one `general` dictionary largely duplicates entries and increases load time and RSS; users normally enable at most one.
 - `"proper_noun"` — specialized encyclopedic / proper-noun vocabulary (currently `zhwiki`) with low overlap against general dictionaries and high unique proper-noun coverage; intended as an optional companion to one `general` dictionary.
+
+## Semantic checks and fixtures
+
+- Reject duplicate dictionary IDs and file names that differ from the ID plus
+  the relevant suffix. Require positive JSON integer tokens representable as
+  signed 64-bit values for `size` and `entry_count`. HTTPS source and licence
+  URLs must have a valid host and port. The two Librime provenance fields are
+  supplied together when present.
+- The schema excludes controls and line/paragraph separators from all six new
+  copy fields. Its `x-trimmedLength` annotations specify the inclusive bounds
+  after trimming Unicode `White_Space` from both ends and counting Unicode
+  code points. The standard-library validator also rejects unpaired surrogates.
+  Trimming affects validation only. The published strings remain verbatim.
+- Extra keys are ignored throughout. A valid dictionary is visible only when
+  both approval flags are true. A malformed entry fails validation even when
+  approval flags would hide it.
+- Every catalog fixture carries an `index` object and expected `structure`,
+  `semantics`, and `visible_ids`. A null semantic outcome means structure
+  failed first. Null visible IDs indicate rejection. Client version fixtures
+  compare independently of catalog validation. Index pin fixtures hash the
+  UTF-8 bytes of their shared `index_json` string without reserializing it.

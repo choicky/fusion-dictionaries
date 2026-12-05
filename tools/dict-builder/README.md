@@ -1,11 +1,11 @@
-# Dictionary Builder (`index-v3` / Converter `v1`)
+# Dictionary Builder (`index-v4` / Converter `v1`)
 
 This directory contains the deterministic offline converter, pinned toolchain
 builders, manifest, and release-index validator for Fusion's shared Pinyin
 dictionaries.
 
 See [INDEX_SCHEMA.md](INDEX_SCHEMA.md) for the authoritative
-`fcitx5-moqi-dictionary-index-v3` schema, per-platform `min_client_versions`,
+`fcitx5-moqi-dictionary-index-v4` schema, per-platform `min_client_versions`,
 `category` keys (`general` | `proper_noun`), and verification authority
 (`index.json` is authoritative; `SHA256SUMS` is derived from it for manual
 checking only).
@@ -68,7 +68,7 @@ ctest --test-dir /tmp/moqi-libime-regression --output-on-failure
 - Official base `dict-20260907.tar.zst`, every dictionary source commit/asset,
   licence hashes (with a pinned snapshot for Wikimedia's mutable `legal.html`
   at `licenses/zhwiki.LICENSE`), notice provenance, Chinese display names, and
-  categories.
+  categories and approved catalog copy.
 
 Build the pinned toolchains and run the fixed production build locally:
 
@@ -103,7 +103,11 @@ The `dictionary-v1.2.0` release set contains five dictionaries:
 - `zhwiki` (`中文维基`, `proper_noun`)
 - `rime-ice` (`雾凇`, `general`)
 
-The production workflow is `.github/workflows/build-dictionaries.yml`. Pull
-requests and `workflow_dispatch` runs build twice from fixed inputs and compare
-every generated `.dict`, `.LICENSE`, `.NOTICE`, `SHA256SUMS`, and `index.json`
-byte-for-byte.
+The production workflow is `.github/workflows/build-dictionaries.yml`. It checks
+both newly built indexes and runs the shared cases with
+`python3 tools/dict-builder/check_conformance.py`. For the v4 catalog transition,
+CI downloads the v1.2.0 payloads, verifies them against the pinned checksum
+file, and passes the verified directory as `--carry-forward-dir` to both
+builds. It requires both builds to match each other and all published payload
+hashes. The machine-readable schema and conformance fixtures accompany the
+release index.
