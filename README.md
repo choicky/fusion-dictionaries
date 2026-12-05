@@ -1,7 +1,7 @@
 # Fusion Dictionaries (`choicky/fusion-dictionaries`)
 
 Shared Pinyin dictionary data product, reproducible LibIME/Librime build
-tooling, release index schema (`fcitx5-moqi-dictionary-index-v3`), and
+tooling, release index schema (`fcitx5-moqi-dictionary-index-v4`), and
 multi-dictionary measurement harnesses for Fusion.
 
 ## Consumers and governance
@@ -14,21 +14,18 @@ active dictionary release through the **Shared engine pin set** table in
 - **Android line:** [`choicky/fcitx5-android`](https://github.com/choicky/fcitx5-android)
 - **Windows line:** [`choicky/fusion-windows`](https://github.com/choicky/fusion-windows)
 
-Changes in this repository follow the engineering boundary rules in
-`choicky/fusion-controller/AGENTS.md` (「修改边界」). Third-party licence and
-permission records remain in `choicky/fusion-controller/docs/THIRD_PARTY_LICENSES.md`,
-and the M1/M2 measurement report (including the user recommendation wording)
-lives in `choicky/fusion-controller/docs/dictionary-v1.2.0-measurement.md`.
+Changes follow the [controller's engineering boundaries](https://github.com/choicky/fusion-controller/blob/main/AGENTS.md#修改边界).
+The [controller's approved catalog design](https://github.com/choicky/fusion-controller/blob/main/docs/dictionary-manager-plan.md#catalog-index-next-design)
+governs the v4 fields, approved copy and adoption sequence. The controller also
+keeps the third-party licence and permission records in
+`docs/THIRD_PARTY_LICENSES.md` and the v1.2.0 measurement and recommendation record in
+`docs/dictionary-v1.2.0-measurement.md`.
 
-> **Transitional `dictionary-v1.1.1` release:** The owner's currently installed
-> Android `v0.1.3-fusion.16` build downloads `dictionary-v1.1.1` from
-> `https://github.com/choicky/fcitx5-fusion/releases/download/dictionary-v1.1.1/...`,
-> which GitHub redirects to `choicky/fusion-controller`. `dictionary-v1.1.1` is
-> kept in `choicky/fusion-controller` until an Android release that downloads
-> from `choicky/fusion-dictionaries` is published and installed by the owner
-> (see `choicky/fusion-controller/docs/ROADMAP.md`). Earlier `dictionary-v1.0.0`
-> and `dictionary-v1.1.0` releases have been removed. Releases from
-> `dictionary-v1.2.0` onward live in `choicky/fusion-dictionaries`.
+The `dictionary-v1.0.0`, `dictionary-v1.1.0`, and `dictionary-v1.1.1` releases
+were deleted from `choicky/fusion-controller` on 2026-12-05. Releases from
+`dictionary-v1.2.0` onward live here. Both released product lines continue to
+use v1.2.0 and follow the next shared catalog independently after publication
+and registration. See the [controller release record](https://github.com/choicky/fusion-controller/blob/main/docs/ROADMAP.md#shared-engine-pin-set).
 
 ## Repository layout
 
@@ -39,13 +36,13 @@ lives in `choicky/fusion-controller/docs/dictionary-v1.2.0-measurement.md`.
   regression test (`libime-regression/`), and pinned licence snapshots
   (`licenses/`).
 - [`tools/dict-builder/INDEX_SCHEMA.md`](tools/dict-builder/INDEX_SCHEMA.md) —
-  normative specification of `fcitx5-moqi-dictionary-index-v3`. `index.json` is
+  specification of `fcitx5-moqi-dictionary-index-v4`. `index.json` is
   authoritative for artifact verification; `SHA256SUMS` is derived from it for
   manual command-line checking only.
 - [`.github/workflows/build-dictionaries.yml`](.github/workflows/build-dictionaries.yml) —
-  CI validation (builds pinned Fcitx5/LibIME and Librime, builds all
-  dictionaries twice from fixed inputs and compares every output byte-for-byte,
-  runs unit tests, runtime regression CTest, and checksum verification) and
+  CI validation (builds the pinned toolchains and dictionaries twice, compares
+  release outputs, checks the v1.2.0 payload hashes, and runs conformance, unit,
+  and LibIME regression checks) and
   tag-driven release publishing (`dictionary-v*`). **Release provenance:**
   published release artifacts are produced only by this repository's CI on the
   pinned `ubuntu-24.04` runner image; outer zstd compression bytes may differ

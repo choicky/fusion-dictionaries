@@ -30,6 +30,9 @@ jobs:
       - name: Build pinned Librime
         run: |
           tools/dict-builder/build-librime.sh --manifest tools/dict-builder/manifest.json --source-root /tmp --prefix /tmp/moqi-pinned-librime --jobs 4
+      - name: Fetch pinned v1.2.0 payloads
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/dict-builder/replay_payloads.py fetch /tmp/dictionary-v1.2.0
       - name: Build twice from fixed inputs
         run: |
           python3 tools/dict-builder/build.py \
@@ -38,6 +41,7 @@ jobs:
             --pinyindict /tmp/moqi-pinned-libime/bin/libime_pinyindict \
             --librime-toolchain-manifest /tmp/moqi-pinned-librime/librime-toolchain.json \
             --rime-deployer /tmp/moqi-pinned-librime/bin/rime_deployer \
+            --carry-forward-dir /tmp/dictionary-v1.2.0 \
             --output /tmp/dictionary-build-1 --source-root /tmp
           python3 tools/dict-builder/build.py \
             --manifest tools/dict-builder/manifest.json \
@@ -45,14 +49,23 @@ jobs:
             --pinyindict /tmp/moqi-pinned-libime/bin/libime_pinyindict \
             --librime-toolchain-manifest /tmp/moqi-pinned-librime/librime-toolchain.json \
             --rime-deployer /tmp/moqi-pinned-librime/bin/rime_deployer \
+            --carry-forward-dir /tmp/dictionary-v1.2.0 \
             --output /tmp/dictionary-build-2 --source-root /tmp
           for name in /tmp/dictionary-build-1/*.dict /tmp/dictionary-build-1/*.LICENSE /tmp/dictionary-build-1/*.NOTICE /tmp/dictionary-build-1/SHA256SUMS /tmp/dictionary-build-1/index.json; do
             name="$(basename "$name")"
             cmp "/tmp/dictionary-build-1/$name" "/tmp/dictionary-build-2/$name"
           done
+      - name: Replay payload hashes against v1.2.0
+        shell: bash
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/dict-builder/replay_payloads.py verify \
+            /tmp/dictionary-v1.2.0 /tmp/dictionary-build-1 /tmp/dictionary-build-2 | tee /tmp/payload-replay.md
+          cat /tmp/payload-replay.md >> "$GITHUB_STEP_SUMMARY"
       - name: Run converter, regression, and repository checks
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/dict-builder -p 'test_*.py' -v
+          PYTHONDONTWRITEBYTECODE=1 python3 tools/dict-builder/check_conformance.py \
+            --index /tmp/dictionary-build-1/index.json --index /tmp/dictionary-build-2/index.json
           cmake -S tools/dict-builder/libime-regression -B /tmp/moqi-libime-regression \
             -DCMAKE_PREFIX_PATH="/tmp/moqi-pinned-libime;/tmp/moqi-pinned-libime/fcitx5"
           cmake --build /tmp/moqi-libime-regression --parallel
@@ -63,6 +76,7 @@ jobs:
         run: |
           mkdir release
           cp /tmp/dictionary-build-1/*.dict /tmp/dictionary-build-1/*.LICENSE /tmp/dictionary-build-1/*.NOTICE /tmp/dictionary-build-1/SHA256SUMS /tmp/dictionary-build-1/index.json release/
+          cp tools/dict-builder/schema/{index.schema.json,conformance-fixtures.json} release/
           (cd release && sha256sum -c SHA256SUMS)
           for id in rime-frost rime-wanxiang custom-pinyin zhwiki rime-ice; do
             test -s "release/${id}.dict"
@@ -75,6 +89,7 @@ jobs:
           cp /tmp/moqi-pinned-libime/toolchain.json audit/
           cp /tmp/moqi-pinned-librime/librime-toolchain.json audit/
           cp /tmp/dictionary-build-1/{audit.json,index.json,SHA256SUMS} audit/
+          cp /tmp/payload-replay.md audit/
           cp /tmp/dictionary-build-1/*.convert.log /tmp/dictionary-build-1/*.compile.log /tmp/dictionary-build-1/*.roundtrip.log /tmp/dictionary-build-1/*.rejected.tsv audit/
       - uses: actions/upload-artifact@v4
         with:

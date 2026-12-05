@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -115,11 +116,13 @@ class ConverterTest(unittest.TestCase):
             self.assertEqual(entries, {("李敏镐", "li'min'hao"): 0.0, ("血脉偾张", "xue'mai'fen'zhang"): 0.0})
 
 
-class ManifestV3Test(unittest.TestCase):
-    def test_manifest_v3_contract(self):
+class ManifestV4Test(unittest.TestCase):
+    def test_manifest_v4_contract(self):
         manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["schema"], "fcitx5-moqi-dictionary-index-v3")
-        self.assertEqual(manifest["min_client_versions"], {"android": "0.1.3", "windows": "0.1.0"})
+        self.assertEqual(manifest["schema"], "fcitx5-moqi-dictionary-index-v4")
+        self.assertEqual(set(manifest["min_client_versions"]), {"android", "windows"})
+        for platform, minimum in manifest["min_client_versions"].items():
+            self.assertTrue(builder.index_contract.client_compatible(platform, minimum, minimum))
         self.assertEqual(manifest["fcitx5_commit"], "a7f2528773ebfec98a20c49b6eea2333110b1c88")
         self.assertEqual(manifest["libime_commit"], "171edcf137001e8eb8274f53ec010058cda70b09")
 
@@ -140,6 +143,36 @@ class ManifestV3Test(unittest.TestCase):
             self.assertTrue(src["limitations"])
             self.assertTrue(src["attribution"])
             self.assertTrue(src["modification_statement"])
+
+    def test_manifest_copy_matches_approved_controller_tables(self):
+        manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
+        snapshot = (HERE / "testdata" / "approved-catalog-copy.md").read_text(encoding="utf-8")
+        approved_categories = {}
+        approved_sources = {}
+        for row in snapshot.splitlines():
+            if not row.startswith("| `"):
+                continue
+            columns = [part.strip() for part in row.split("|")[1:-1]]
+            self.assertEqual(columns[-1], "owner 已确认（2026-12-06）")
+            if len(columns) == 4:
+                category, field = columns[0].strip("`").split(".")
+                values = approved_categories.setdefault(category, {})
+                copy = columns[1].strip("`")
+            else:
+                self.assertEqual(len(columns), 5)
+                source = re.search(r"`([^`]+)`", columns[0]).group(1)
+                field = columns[1].strip("`")
+                values = approved_sources.setdefault(source, {})
+                copy = columns[2].strip("`")
+            self.assertNotIn(field, values)
+            values[field] = copy
+        self.assertEqual(sum(map(len, approved_categories.values())), 6)
+        self.assertEqual(sum(map(len, approved_sources.values())), 15)
+        self.assertEqual(manifest["categories"], approved_categories)
+        released = {key: value for key, value in manifest["sources"].items() if value.get("release")}
+        self.assertEqual(set(released), set(approved_sources))
+        for key, approved in approved_sources.items():
+            self.assertEqual({field: released[key][field] for field in approved}, approved, key)
 
     def test_rime_ice_notice_lists_all_source_tables(self):
         manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
