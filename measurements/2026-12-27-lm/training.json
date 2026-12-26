@@ -1,0 +1,52 @@
+{
+  "train-00000-of-00006.parquet": {
+    "articles": 230792,
+    "spans": 18252784,
+    "rows": 18196713,
+    "tokens": 135481947,
+    "excluded_spans": 56066,
+    "excluded_chars": 739352
+  },
+  "train-00001-of-00006.parquet": {
+    "articles": 230792,
+    "spans": 8086232,
+    "rows": 8062657,
+    "tokens": 57319734,
+    "excluded_spans": 23560,
+    "excluded_chars": 299455
+  },
+  "train-00002-of-00006.parquet": {
+    "articles": 230791,
+    "spans": 4398116,
+    "rows": 4386636,
+    "tokens": 29001504,
+    "excluded_spans": 11474,
+    "excluded_chars": 164148
+  },
+  "train-00003-of-00006.parquet": {
+    "articles": 230791,
+    "spans": 8023089,
+    "rows": 8000728,
+    "tokens": 58543955,
+    "excluded_spans": 22353,
+    "excluded_chars": 301992
+  },
+  "train-00004-of-00006.parquet": {
+    "articles": 230791,
+    "spans": 8004306,
+    "rows": 7976291,
+    "tokens": 57242440,
+    "excluded_spans": 27998,
+    "excluded_chars": 395081
+  },
+  "train-00005-of-00006.parquet": {
+    "articles": 230791,
+    "spans": 7028039,
+    "rows": 7008579,
+    "tokens": 50586221,
+    "excluded_spans": 19461,
+    "excluded_chars": 262288
+  },
+  "vocabulary": 293008,
+  "sha256": "ef6fc6dfb94ee291a80281bf0e7c9cdcc0b2c33777a4eb1a8f27b174edf93a69"
+}
