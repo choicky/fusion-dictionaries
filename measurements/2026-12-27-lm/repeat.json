@@ -1,0 +1,88 @@
+{
+  "runs": {
+    "A": {
+      "exact": 162109,
+      "prediction_sha256": "5c57d9d6b8c8cc3141c4f06166cb4373d694f93dda64942f3082fadb6d19dc5c"
+    },
+    "A2": {
+      "exact": 162108,
+      "prediction_sha256": "3a4af84d41ecd2a24f83db7ffcd6a516b16ec463c272f01e67228bfc6b11fa57"
+    },
+    "A3": {
+      "exact": 162112,
+      "prediction_sha256": "a68380c6b46d9847001a6550ebf97d3ad9853a03ecef7d40d9af76431cf5da26"
+    },
+    "A4": {
+      "exact": 162143,
+      "prediction_sha256": "c2de902188911685a0098177eb2d553dc3a8d6fd8fe54d6fdecf0a69f902c228"
+    },
+    "Wide": {
+      "exact": 62900,
+      "prediction_sha256": "19f0e414da589e038be9fc9e754c683090dc338f177fbc39c34932767edff44f"
+    },
+    "Wide2": {
+      "exact": 62900,
+      "prediction_sha256": "b0b3fb8d02bf4f3403615e74cbe6356a3552019d0c1a282810be1d82987db4ae"
+    },
+    "Compact": {
+      "exact": 60786,
+      "prediction_sha256": "7914c024f700b0451fb257d9b3cfad3724aa3b20d2d4db42656ca643a3b51b32"
+    },
+    "Compact2": {
+      "exact": 60780,
+      "prediction_sha256": "2dc27fce59652a552ed1cf7d4f5719f90e185fc3784f12c5f4c96529cc3379de"
+    },
+    "Simplified": {
+      "exact": 133268,
+      "prediction_sha256": "f0e176757ecac4f080f9ac48393c42c1a59452d5ab1209e453f510228e12ae9e"
+    },
+    "Simplified2": {
+      "exact": 133261,
+      "prediction_sha256": "5771f697a7b23dd4928fb0dac98b095fc73172818fa4c5a624f79e8134e2653f"
+    }
+  },
+  "pairs": {
+    "A-A2": {
+      "changed": 684,
+      "corrected": 212,
+      "lost": 213,
+      "net": -1
+    },
+    "A-A3": {
+      "changed": 648,
+      "corrected": 206,
+      "lost": 203,
+      "net": 3
+    },
+    "A-A4": {
+      "changed": 706,
+      "corrected": 232,
+      "lost": 198,
+      "net": 34
+    },
+    "A2-A3": {
+      "changed": 626,
+      "corrected": 198,
+      "lost": 194,
+      "net": 4
+    },
+    "Wide-Wide2": {
+      "changed": 401,
+      "corrected": 49,
+      "lost": 49,
+      "net": 0
+    },
+    "Compact-Compact2": {
+      "changed": 384,
+      "corrected": 37,
+      "lost": 43,
+      "net": -6
+    },
+    "Simplified-Simplified2": {
+      "changed": 191,
+      "corrected": 48,
+      "lost": 55,
+      "net": -7
+    }
+  }
+}

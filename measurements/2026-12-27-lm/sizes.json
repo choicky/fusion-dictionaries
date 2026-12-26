@@ -1,0 +1,22 @@
+{
+  "A": {
+    "bytes": 34736327,
+    "deflate_bytes": 29443822,
+    "sha256": "3588b3942c8fd62e1a6bd3bae8c7cadc0faf928c175b245224ed475862218387"
+  },
+  "Wide": {
+    "bytes": 246172094,
+    "deflate_bytes": 232183621,
+    "sha256": "85fcd73b862c50cc2ea1106d0c69c2316fc23945e259aafcfb043fd3f57b00f4"
+  },
+  "Compact": {
+    "bytes": 70835786,
+    "deflate_bytes": 64176067,
+    "sha256": "91a2c19d82e6a51081e408974962faf982d24ba7b18339b452ffdb9b5d6f5db5"
+  },
+  "Simplified": {
+    "bytes": 121734509,
+    "deflate_bytes": 108028920,
+    "sha256": "53967b8fbd7747258ab8f2149812a4cbb1ef0ea17b7f702ac4c97a32c114e07c"
+  }
+}

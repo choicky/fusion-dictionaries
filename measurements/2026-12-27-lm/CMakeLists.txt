@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(trainer LANGUAGES CXX)
+file(GLOB src ${KENLM}/util/*.cc ${KENLM}/util/double-conversion/*.cc ${KENLM}/util/stream/*.cc ${KENLM}/lm/*.cc ${KENLM}/lm/builder/*.cc ${KENLM}/lm/common/*.cc)
+list(FILTER src EXCLUDE REGEX "(_test|_main)\\.cc$")
+add_executable(lmplz ${src} ${KENLM}/lm/builder/lmplz_main.cc)
+target_compile_definitions(lmplz PRIVATE KENLM_MAX_ORDER=3)
+target_include_directories(lmplz PRIVATE ${KENLM})
+target_link_libraries(lmplz PRIVATE ${BOOST}/libboost_program_options.a ${BOOST}/libboost_thread.a pthread)
